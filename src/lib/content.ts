@@ -30,7 +30,7 @@ export const verseShots: Record<Lang, string[]> = {
 
 export const platforms = [
   { id: "apk", name: "APK", sub: { en: "Android · direct install", ru: "Android · прямая установка" } },
-  { id: "windows", name: "Windows", sub: { en: "Windows x64 · ZIP", ru: "Windows x64 · ZIP" } },
+  { id: "windows", name: "Windows", sub: { en: "Windows x64 · EXE installer", ru: "Windows x64 · установщик EXE" } },
   { id: "mac", name: "macOS", sub: { en: "Intel & Apple Silicon · DMG", ru: "Intel и Apple Silicon · DMG" } },
   { id: "ios", name: "iOS · IPA", sub: { en: "iPhone & iPad · SideStore / Sideloadly", ru: "iPhone и iPad · SideStore / Sideloadly" } },
   { id: "android", name: "Google Play", sub: { en: "Android", ru: "Android" } },
@@ -100,7 +100,11 @@ export const t = {
     steps: {
       android: ["Open Google Play on your device.", "Search for \u201cCoBible\u201d.", "Tap Install and open the app."],
       apk: ["Download the APK file from this page.", "Allow installs from this source when Android asks.", "Open the file and tap Install."],
-      windows: ["Download the ZIP archive below.", "Extract the archive into a folder.", "Open the CoBible application from that folder."],
+      windows: [
+        "Download the EXE installer below.",
+        "Run the file (if Windows SmartScreen appears, click \u201cMore info\u201d \u2192 \u201cRun anyway\u201d).",
+        "Follow the installer prompts and launch CoBible.",
+      ],
       mac: ["Download and open the DMG file below.", "Move CoBible to the Applications folder.", "Open it from Launchpad."],
       ios: ["Download the IPA file. Install via SideStore (recommended\u00a0\u2014 refresh directly from iPhone, no computer needed after setup) or Sideloadly (requires a PC or Mac each time)."],
       appstore: ["Open the App Store.", "Search for \u201cCoBible\u201d.", "Tap Get and open the app."],
@@ -218,7 +222,11 @@ export const t = {
     steps: {
       android: ["Откройте Google Play на устройстве.", "Найдите \u00abCoBible\u00bb.", "Нажмите \u00abУстановить\u00bb и откройте приложение."],
       apk: ["Скачайте APK-файл с этой страницы.", "Разрешите установку из этого источника, когда Android спросит.", "Откройте файл и нажмите \u00abУстановить\u00bb."],
-      windows: ["Скачайте ZIP-архив ниже.", "Распакуйте архив в папку.", "Откройте приложение CoBible из этой папки."],
+      windows: [
+        "Скачайте установщик EXE ниже.",
+        "Запустите файл (если появится окно Windows SmartScreen, нажмите \u00abПодробнее\u00bb \u2192 \u00abВыполнить в любом случае\u00bb).",
+        "Следуйте подсказкам установщика и откройте CoBible.",
+      ],
       mac: ["Скачайте и откройте DMG-файл ниже.", "Перенесите CoBible в папку \u00abПрограммы\u00bb.", "Откройте его через Launchpad."],
       ios: ["Скачайте IPA-файл. Установите через SideStore (рекомендуется\u00a0\u2014 обновление прямо с iPhone, после первой настройки компьютер не нужен) или Sideloadly (нужен ПК или Mac при каждом обновлении)."],
       appstore: ["Откройте App Store.", "Найдите \u00abCoBible\u00bb.", "Нажмите \u00abЗагрузить\u00bb и откройте приложение."],

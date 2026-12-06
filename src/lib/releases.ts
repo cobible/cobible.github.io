@@ -12,7 +12,7 @@ export type Release = {
 
 const patterns: Record<DownloadPlatform, RegExp> = {
   apk: /(?:^|[-_])android\.apk$/i,
-  windows: /(?:^|[-_])windows(?:[-_]x64)?\.(?:zip|exe|msi)$/i,
+  windows: /(?:^|[-_])windows(?:[-_](?:x64|setup|installer))*\.exe$/i,
   mac: /(?:^|[-_])macos(?:[-_]universal)?\.dmg$/i,
   ios: /(?:^|[-_])ios\.ipa$/i,
 };
