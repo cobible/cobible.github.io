@@ -51,7 +51,7 @@ src/
 │   │   ├── dropdown-menu.tsx        # Radix-based dropdown primitive
 │   │   └── ...                      # Additional headless Radix UI wrappers
 │   ├── Landing.tsx                  # Core shared landing page (bilingual, rendered for both / and /ru)
-│   ├── SideloadInstructions.tsx     # Expandable iOS installation guide (SideStore + Sideloadly)
+│   ├── SideloadInstructions.tsx     # Expandable iOS installation guide (Sideloadly first + SideStore)
 │   └── ThemeToggle.tsx              # Pure React theme switcher dropdown (System / Light / Dark)
 ├── hooks/                           # Custom React hooks
 │   └── use-mobile.tsx               # Responsive viewport breakpoint detection hook
@@ -187,11 +187,10 @@ Defined in `src/styles.css` using OKLCH color space:
    - iOS: `/(?:^|[-_])ios\.ipa$/i`
 4. Direct download button activates with file name and tag name. If API is rate-limited or fails, user gets a button linking to the GitHub releases web page.
 
-### Flow 2: iOS Sideloading (SideStore & Sideloadly)
+### Flow 2: iOS Sideloading (Sideloadly & SideStore)
 1. User expands the `iOS · IPA` platform card.
-2. Recommended method: **SideStore** (requires computer once via `iloader.app`, then refreshes wirelessly via LocalDevVPN).
-3. Fallback method: **Sideloadly** (requires PC/Mac with iTunes/iCloud web builds).
-4. Explains 7-day Apple ID certificate renewal and Shortcuts automation.
+2. Primary method (first): **Sideloadly** (requires PC/Mac with iTunes/iCloud web builds, explains 7-day certificate renewal and background Wi-Fi refresh).
+3. Secondary method (collapsible): **SideStore** (requires computer once via `iloader.app`, then refreshes wirelessly via LocalDevVPN and Shortcuts automation).
 
 ### Flow 3: Theme Toggle
 1. User clicks the Sun/Moon button in the header.
@@ -252,6 +251,7 @@ Defined in `src/styles.css` using OKLCH color space:
 | **2026-11-17** | Auto-redirect to `/ru` via inline `<head>` script | Detecting language in an SSR-prerendered static site cannot happen server-side. An inline synchronous IIFE in `<head>` (same pattern as anti-FOUC) reads `navigator.languages` before first paint and calls `window.location.replace("/ru")` — no flicker, no extra round-trip. |
 | **2026-11-17** | Explicit language choice persisted to `localStorage["cobible-lang"]` | Auto-redirect must not override a deliberate user choice (e.g. a Russian speaker who wants the English version). Clicking the lang-switch button writes the chosen language to `localStorage`; the redirect script skips if the key is present. `replace()` (not `assign()`) is used so the `/` entry is not added to browser history. |
 | **2026-12-07** | Switch Windows download & instructions from ZIP to `.exe` installer | Releases starting at `v10.0.0` ship `windows-setup.exe` instead of `windows.zip`; updated matcher to require `.exe` (`windows-setup.exe`, `windows-x64-setup.exe`, etc.) and updated EN/RU install steps accordingly. |
+| **2026-12-07** | Put Sideloadly first and SideStore second in `iOS · IPA` | Sideloadly is simpler to start for most users; moved Sideloadly into the primary card block and SideStore (with all 4 parts) into the collapsible secondary accordion, updating EN/RU copy in `content.ts`. |
 
 ---
 
